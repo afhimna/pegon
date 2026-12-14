@@ -1,980 +1,142 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
-<title>Transliterasi Pegon</title>
- 
-
+<!-- Tempel seluruh isi file ini tepat sebelum </body> -->
 <style>
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-  font-family:Arial,sans-serif;
-}
-
-body{
-  min-height:100vh;
-  padding:50px 20px 30px;
-  color:#e5e7eb;
-  background:
-    radial-gradient(circle at 20% 10%, rgba(20,184,166,.12), transparent 30%),
-    radial-gradient(circle at 80% 80%, rgba(14,165,233,.10), transparent 30%),
-    #070b14;
-}
-
-/* =========================
-   CONTAINER
-========================= */
-
-body > *{
-  position:relative;
-  z-index:1;
-}
-
-h1{
-  margin-bottom:8px;
-  text-align:center;
-  font-size:2rem;
-  font-weight:700;
-  letter-spacing:.04em;
-  color:#f8fafc;
-}
-
-h1::after{
-  content:"Transliterasi Latin → Pegon";
-  display:block;
-  margin-top:8px;
-  font-size:.78rem;
-  font-weight:400;
-  letter-spacing:.08em;
-  color:#94a3b8;
-}
-
-/* =========================
-   INPUT
-========================= */
-
-textarea{
-  display:block;
-  width:90vw;
-  max-width:700px;
-  height:180px;
-  margin:35px auto 0;
-  padding:20px;
-
-  border:1px solid rgba(255,255,255,.08);
-  border-radius:22px;
-
-  background:rgba(255,255,255,.045);
-  backdrop-filter:blur(18px);
-  -webkit-backdrop-filter:blur(18px);
-
-  color:#f1f5f9;
-  font-size:1.05rem;
-  line-height:1.7;
-
-  outline:none;
-  resize:vertical;
-
-  box-shadow:
-    0 15px 40px rgba(0,0,0,.25),
-    inset 0 1px 0 rgba(255,255,255,.04);
-
-  transition:.25s ease;
-}
-
-textarea::placeholder{
-  color:#64748b;
-}
-
-textarea:focus{
-  border-color:rgba(45,212,191,.45);
-
-  box-shadow:
-    0 0 0 3px rgba(20,184,166,.08),
-    0 20px 50px rgba(0,0,0,.3);
-}
-
-/* =========================
-   BUTTON GROUP
-========================= */
-
-.button-group{
-  width:90vw;
-  max-width:700px;
-  margin:14px auto 0;
-
-  display:flex;
-  justify-content:flex-end;
-  gap:9px;
-}
-
-button{
-  border:1px solid rgba(255,255,255,.08);
-  border-radius:12px;
-
-  padding:10px 17px;
-
-  background:rgba(255,255,255,.05);
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
-
-  color:#cbd5e1;
-  font-size:.88rem;
-  font-weight:500;
-
-  cursor:pointer;
-
-  box-shadow:
-    0 8px 20px rgba(0,0,0,.18);
-
-  transition:.2s ease;
-}
-
-button:hover{
-  transform:translateY(-2px);
-  background:rgba(255,255,255,.09);
-  color:#fff;
-  border-color:rgba(255,255,255,.14);
-}
-
-button:active{
-  transform:translateY(0);
-}
-
-/* =========================
-   HAPUS
-========================= */
-
-#btnClear{
-  background:rgba(239,68,68,.08);
-  color:#fca5a5;
-}
-
-#btnClear:hover{
-  background:rgba(239,68,68,.14);
-  color:#fecaca;
-}
-
-/* =========================
-   TEMPEL
-========================= */
-
-#btnPaste{
-  background:rgba(99,102,241,.09);
-  color:#c7d2fe;
-}
-
-#btnPaste:hover{
-  background:rgba(99,102,241,.15);
-  color:#e0e7ff;
-}
-
-/* =========================
-   OUTPUT
-========================= */
-
-#output{
-  position:relative;
-
-  width:90vw;
-  max-width:700px;
-  min-height:180px;
-
-  margin:30px auto 0;
-  padding:25px;
-
-  border:1px solid rgba(255,255,255,.12);
-  border-radius:24px;
-
-  background:
-    linear-gradient(
-      135deg,
-      rgba(255,255,255,.075),
-      rgba(255,255,255,.025)
-    );
-
-  backdrop-filter:blur(22px);
-  -webkit-backdrop-filter:blur(22px);
-
-  color:#f8fafc;
-
-  font-family:"Scheherazade New",serif;
-  font-size:2.1rem;
-  line-height:1.5;
-
-  direction:rtl;
-  text-align:right;
-
-  white-space:pre-wrap;
-  word-wrap:break-word;
-
-  box-shadow:
-    0 20px 60px rgba(0,0,0,.3),
-    inset 0 1px 0 rgba(255,255,255,.05);
-}
-
-/* label PEGON */
-
-#output::before{
-  content:"PEGON";
-  position:absolute;
-  top:13px;
-  left:18px;
-
-  font-family:Arial,sans-serif;
-  font-size:.65rem;
-  font-weight:600;
-  letter-spacing:.14em;
-
-  color:#64748b;
-}
-
-/* =========================
-   COPY
-========================= */
-
-#btnCopy{
-  display:none;
-  width:110px;
-  height:42px;
-  margin:12px auto 0;
-  padding:0;
-  background:rgba(20,184,166,.09);
-  color:#5eead4;
-  border:1px solid rgba(20,184,166,.15);
-  border-radius:12px;
-  text-align:center;
-  line-height:42px;
-}
-
-#btnCopy:hover{
-  background:rgba(20,184,166,.15);
-  color:#99f6e4;
-}
-
-.social-container{
-  width:90vw;
-  max-width:700px;
-
-  margin:55px auto 0;
-
-  text-align:center;
-
-  opacity:0;
-  transform:translateY(20px);
-
-  transition:.8s ease;
-}
-
-.social-container.show{
-  opacity:1;
-  transform:translateY(0);
-}
-
-.social-container p{
-  margin-bottom:15px;
-
-  font-size:12px;
-  color:#64748b;
-}
-
-.social-icons{
-  display:flex;
-  justify-content:center;
-  gap:15px;
-}
-
-.social-icon{
-  width:42px;
-  height:42px;
-
-  padding:7px;
-
-  border:1px solid rgba(255,255,255,.07);
-  border-radius:12px;
-
-  background:rgba(255,255,255,.035);
-
-  transition:.25s ease;
-}
-
-.social-icon:hover{
-  transform:translateY(-3px);
-  background:rgba(255,255,255,.07);
-}
-
-.support-text{
-  margin-top:18px;
-  font-size:12px;
-  color:#64748b;
-}
-
-.support-text a{
-  color:#94a3b8;
-  text-decoration:none;
-  border-bottom:1px solid rgba(148,163,184,.3);
-}
-
-.copyright{
-  margin-top:15px;
-  font-size:10px;
-  letter-spacing:.05em;
-  color:#334155;
-}
-
-/* =========================
-   MOBILE
-========================= */
-
-@media(max-width:600px){
-
-  body{
-    padding:30px 14px 25px;
-  }
-
-  h1{
-    font-size:1.55rem;
-  }
-
-  h1::after{
-    font-size:.68rem;
-  }
-
-  textarea{
-    width:100%;
-    height:155px;
-    margin-top:28px;
-    padding:17px;
-    border-radius:18px;
-    font-size:1rem;
-  }
-  .button-group{
-    width:100%;
-    justify-content:flex-end;
-  }
-  button{
-    padding:9px 14px;
-    font-size:.82rem;
-  }
-  #output{
-    width:100%;
-    min-height:155px;
-    padding:22px 17px;
-    border-radius:20px;
-    font-size:1.85rem;
-  }
-  #btnCopy{
-    width:100%;
-  }
-  .social-container{
-    width:100%;
-    margin-top:40px;
-  }
-}
-
-.header{
-  position:relative;
-  width:90vw;
-  max-width:700px;
-  margin:0 auto;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-
-.title{
-  text-align:center;
-}
-
-.theme-toggle{
-  position:absolute;
-  left:0;
-  top:0;
-
-  width:42px;
-  height:42px;
-  padding:0;
-
-  margin:0;
-
-  display:flex;
-  align-items:center;
-  justify-content:center;
-
-  border-radius:50%;
-
-  background:rgba(255,255,255,.06);
-  border:1px solid rgba(255,255,255,.1);
-
-  font-size:1.05rem;
-
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
-
-  transition:.25s ease;
-}
-
-.theme-toggle:hover{
-  transform:rotate(15deg) scale(1.05);
-}
-/* =========================
-   LIGHT MODE
-========================= */
-
-body.light-mode{
-  color:#1e293b;
-
-  background:
-    radial-gradient(
-      circle at 15% 10%,
-      rgba(20,184,166,.10),
-      transparent 30%
-    ),
-    radial-gradient(
-      circle at 85% 80%,
-      rgba(14,165,233,.08),
-      transparent 30%
-    ),
-    #eef2f7;
-}
-
-body.light-mode h1{
-  color:#0f172a;
-}
-
-body.light-mode h1::after{
-  color:#64748b;
-}
-
-body.light-mode textarea{
-  background:rgba(255,255,255,.55);
-  border-color:rgba(15,23,42,.08);
-
-  color:#1e293b;
-
-  box-shadow:
-    0 15px 40px rgba(15,23,42,.08),
-    inset 0 1px 0 rgba(255,255,255,.8);
-}
-
-body.light-mode textarea::placeholder{
-  color:#94a3b8;
-}
-
-body.light-mode textarea:focus{
-  border-color:rgba(13,148,136,.35);
-
-  box-shadow:
-    0 0 0 3px rgba(20,184,166,.08),
-    0 20px 50px rgba(15,23,42,.10);
-}
-
-body.light-mode button{
-  background:rgba(255,255,255,.6);
-  border-color:rgba(15,23,42,.08);
-  color:#475569;
-
-  box-shadow:
-    0 8px 20px rgba(15,23,42,.06);
-}
-
-body.light-mode button:hover{
-  background:rgba(255,255,255,.85);
-  color:#0f172a;
-}
-
-body.light-mode #btnClear{
-  background:rgba(239,68,68,.07);
-  color:#dc2626;
-}
-
-body.light-mode #btnPaste{
-  background:rgba(99,102,241,.07);
-  color:#4f46e5;
-}
-
-body.light-mode #output{
-  background:
-    linear-gradient(
-      135deg,
-      rgba(255,255,255,.72),
-      rgba(255,255,255,.45)
-    );
-
-  border-color:rgba(15,23,42,.08);
-
-  color:#172554;
-
-  box-shadow:
-    0 20px 60px rgba(15,23,42,.10),
-    inset 0 1px 0 rgba(255,255,255,.9);
-}
-
-body.light-mode #output::before{
-  color:#94a3b8;
-}
-
-body.light-mode #btnCopy{
-  background:rgba(20,184,166,.08);
-  color:#0f766e;
-}
-
-body.light-mode .social-container p,
-body.light-mode .support-text{
-  color:#64748b;
-}
-
-body.light-mode .social-icon{
-  background:rgba(255,255,255,.5);
-  border-color:rgba(15,23,42,.07);
-}
-
-body.light-mode .copyright{
-  color:#94a3b8;
-}
-#output.status-message{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-
-  text-align:center;
-  direction:ltr;
-
-  font-family:"Inter",sans-serif;
-  font-size:1rem;
-  font-weight:500;
-  letter-spacing:.03em;
-  line-height:1.6;
-
-  color:#94a3b8;
+/* ===== EFEK & TAMPILAN BARU ===== */
+body{overflow-x:hidden;transition:color .4s}
+body::before,body::after{content:"";position:fixed;z-index:0;width:55vmax;height:55vmax;border-radius:50%;pointer-events:none;filter:blur(30px);animation:melayang 18s ease-in-out infinite alternate}
+body::before{top:-25vmax;left:-20vmax;background:radial-gradient(circle,rgba(20,184,166,.22),transparent 65%)}
+body::after{bottom:-28vmax;right:-22vmax;background:radial-gradient(circle,rgba(217,170,82,.14),transparent 65%);animation-delay:-9s}
+@keyframes melayang{to{transform:translate(9vmax,7vmax) scale(1.18)}}
+
+h1{background:linear-gradient(100deg,#f8fafc 30%,#5eead4 45%,#e8c478 55%,#f8fafc 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:kilau 7s linear infinite}
+h1::after{-webkit-text-fill-color:#94a3b8}
+body.light-mode h1{background-image:linear-gradient(100deg,#0f172a 30%,#0f766e 45%,#a16207 55%,#0f172a 70%)}
+body.light-mode h1::after{-webkit-text-fill-color:#64748b}
+@keyframes kilau{from{background-position:100% 0}to{background-position:-150% 0}}
+
+.header,textarea,.button-group,#output{animation:muncul .7s cubic-bezier(.2,.8,.2,1) backwards}
+textarea{animation-delay:.1s}.button-group{animation-delay:.18s}#output{animation-delay:.26s}
+@keyframes muncul{from{opacity:0;transform:translateY(18px)}}
+
+textarea:focus{animation:napas 2.8s ease-in-out infinite}
+@keyframes napas{50%{box-shadow:0 0 0 6px rgba(20,184,166,.10),0 0 38px rgba(20,184,166,.20)}}
+textarea.goyang{animation:goyang .4s}
+@keyframes goyang{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+
+#output{transition:border-color .3s,transform .3s}
+#output:hover{border-color:rgba(94,234,212,.35);transform:translateY(-2px)}
+#output::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(260px circle at var(--x,50%) var(--y,50%),rgba(94,234,212,.13),transparent 70%)}
+#output:hover::after{opacity:1}
+
+button{position:relative;overflow:hidden}
+button:active{transform:scale(.95)}
+button:focus-visible,a:focus-visible{outline:2px solid #2dd4bf;outline-offset:3px}
+.riak{position:absolute;border-radius:50%;background:currentColor;opacity:.25;pointer-events:none;transform:scale(0);animation:riak .6s ease-out forwards}
+@keyframes riak{to{transform:scale(2.6);opacity:0}}
+#btnCopy{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{opacity:0;transform:scale(.8)}}
+
+.hitung{margin-right:auto;align-self:center;font-size:.78rem;color:#64748b;font-variant-numeric:tabular-nums}
+
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:20;max-width:90vw;padding:11px 20px;border-radius:99px;background:#0f766e;color:#fff;font-size:.85rem;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transform:translate(-50%,20px);transition:.35s cubic-bezier(.3,1.5,.5,1)}
+#toast.tampil{opacity:1;transform:translate(-50%,0)}
+
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Ringan untuk HP dan layar sentuh */
+@media (hover:none), (pointer:coarse), (max-width:600px){
+  body::before,body::after{animation:none;filter:none}
+  h1{animation:none;background-position:40% 0}
+  textarea:focus{animation:none}
+  textarea,button,#output,.theme-toggle{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  textarea,#output{box-shadow:0 6px 16px rgba(0,0,0,.18)}
+  #output:hover{transform:none}
+  #output::after{display:none}
 }
 </style>
-</head>
- 
-<body>
- 
-<div class="header">
-  <button id="btnTheme" class="theme-toggle" aria-label="Ganti tema">
-    ☀️
-  </button>
 
-  <div class="title">
-    <h1>Transliterasi Pegon</h1>
-  </div>
-</div>
- 
-<textarea id="inputText" placeholder="Masukkan teks latin..."></textarea>
-<div class="button-group">
-  <button id="btnClear">🗑 Hapus</button>
-  <button id="btnPaste">📋 Tempel</button>
-</div>
- 
-<div id="output"></div>
-
-<button id="btnCopy">Copy</button>
-
-<div class="social-container">
-  <p>Temukan lebih banyak, info lebih lanjut hubungi:</p>
-
-  <div class="social-icons">
-    <a href="https://www.instagram.com/umarhamdan_a/" target="_blank">
-      <img
-        src="https://res.cloudinary.com/dmecuyazc/image/upload/v1766738130/ig_nhlx8u.png"
-        class="social-icon"
-        alt="Instagram"
-      >
-    </a>
-  </div>
-
-  <div class="support-text">
-    Berkenan mendukung kami?
-    <a href="https://afhimna.github.io/share" target="_blank">
-      Klik di sini
-    </a>.
-  </div>
-
-  <div class="copyright">
-    © 2025 Afhimna Dev. All Rights Reserved.
-  </div>
-</div>
- 
+<div id="toast" role="status"></div>
 <script>
-const URL_KAMUS = 'pegon.json';
- 
-let kamusPegon = {};
-const output = document.getElementById("output");
-const input = document.getElementById("inputText");
-const btnCopy = document.getElementById("btnCopy");
-const btnClear = document.getElementById("btnClear");
-const btnPaste = document.getElementById("btnPaste");
+const tenang = matchMedia("(prefers-reduced-motion: reduce), (hover: none), (pointer: coarse), (max-width: 600px)").matches;
 
-const socialContainer = document.querySelector(".social-container");
+let waktuToast;
+function toast(pesan){
+  const el = document.getElementById("toast");
+  el.textContent = pesan;
+  el.classList.add("tampil");
+  clearTimeout(waktuToast);
+  waktuToast = setTimeout(()=>el.classList.remove("tampil"), 2000);
+}
 
-setTimeout(()=>{
-  socialContainer.classList.add("show");
-},300);
-
-const CACHE_KAMUS = "pegonKamusCache_v1";
-
-function prosesDataKamus(data){
-  kamusPegon = {};
-
-  data.forEach(item=>{
-    const latin = item["Kata Latin"]
-      .toLowerCase()
-      .trim()
-      .replace(/\s+/g,' ')
-      .replace(/[.,?!]/g,'');
-
-    kamusPegon[latin] = item["Aksara Pegon"];
+// Riak saat tombol ditekan
+document.querySelectorAll("button").forEach(b=>{
+  b.addEventListener("pointerdown", e=>{
+    const r = b.getBoundingClientRect();
+    const d = Math.max(r.width, r.height);
+    const s = document.createElement("span");
+    s.className = "riak";
+    s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;
+    b.appendChild(s);
+    setTimeout(()=>s.remove(), 600);
   });
-
-  return Object.keys(kamusPegon).length;
-}
-
-async function loadKamus(){
-
-  try{
-    const cache = localStorage.getItem(CACHE_KAMUS);
-
-    if(cache){
-      const dataCache = JSON.parse(cache);
-      const jumlah = prosesDataKamus(dataCache);
-
-      tampilkanPesan(
-  "Kamus offline siap (" + jumlah + " kata)"
-);
-    }
-  }catch(e){
-    console.warn("Cache kamus gagal:", e);
-  }
-
-
-  // =========================
-  // 2. COBA KAMUS ONLINE
-  // =========================
-  try{
-    const res = await fetch(URL_KAMUS);
-
-    if(!res.ok){
-      throw new Error("Kamus tidak dapat diakses");
-    }
-
-    const data = await res.json();
-
-    const jumlah = prosesDataKamus(data);
-
-    // Simpan untuk penggunaan offline
-    localStorage.setItem(
-      CACHE_KAMUS,
-      JSON.stringify(data)
-    );
-
-    tampilkanPesan(
-  "(" + jumlah + " kata) sudah diatur"
-);
-
-  }catch(e){
-
-    // Jika cache ada, tetap gunakan cache
-    if(Object.keys(kamusPegon).length > 0){
-
-      tampilkanPesan(
-  "Mode offline • kamus tersimpan digunakan"
-);
-
-    }else{
-
-      // Jika tidak ada cache juga,
-      // transliterasiHuruf() tetap bekerja
-      tampilkanPesan(
-  "Mode offline • transliterasi dasar aktif"
-);
-    }
-
-    console.warn("Kamus online gagal:", e);
-  }
-}
-
-
-const aturanHuruf = [
-  { latin:/ng/gi, pegon:"ڠ" },
-  { latin:/ny/gi, pegon:"ۑ" }
-];
- 
-const hurufMap = {
-  a:"ا", b:"ب", c:"چ", d:"د", e:"ٓ",
-  f:"ف", g:"ڮ", h:"ح", i:"ي", j:"ج",
-  k:"ك", l:"ل", m:"م", n:"ن", o:"و",
-  p:"ڤ", q:"ق", r:"ر", s:"س", t:"ت",
-  u:"ع", v:"ف", w:"و", y:"ي", z:"ز"
-};
- 
-
-function transliterasiHuruf(kata){
-  let teks = kata.toLowerCase();
-
-  teks = teks.replace(/^di/, "di ");
- 
-  aturanHuruf.forEach(rule=>{
-    teks = teks.replace(rule.latin, rule.pegon);
-  });
- 
-  let hasil = "";
-for(let i = 0; i < teks.length; i++){
-  let char = teks[i];
-    if(/[\u0600-\u06FF]/.test(char)){
-      hasil += char;
-      continue;
-    }
- 
-if(char === "u"){
-  if(i === 0){
-    hasil += "أُو";
-  }else{
-    hasil += "و";
-  }
-  continue;
-}
-
-if(char === "i"){
-  if(i === 0){
-    hasil += "إي";
-  }else{
-    hasil += "ي";
-  }
-  continue;
-}
-
-if(char === "a"){
-  if(i === 0){
-    hasil += "أ";
-  }else{
-    hasil += "ا";
-  }
-  continue;
-}
-
-if(char === "o"){
-  if(i === 0){
-    hasil += "أَوْ";
-  }else{
-    hasil += "وْ";
-  }
-  continue;
-}
-
-if(char === "h"){
-  if(i === teks.length - 1){
-    hasil += "ه";
-  }else{
-    hasil += "ح";
-  }
-  continue;
-}
-
-if(char === "e"){
-  if(i === 0){
-    hasil += "آي";
-  }else{
-    hasil += "ٓ";
-  }
-  continue;
-}
-    hasil += hurufMap[char] || char;
-  }
- 
-  return hasil;
-}
-
-function konversiAngkaArabHindi(teks){
-  const angkaArabHindi = {
-    "0":"٠",
-    "1":"١",
-    "2":"٢",
-    "3":"٣",
-    "4":"٤",
-    "5":"٥",
-    "6":"٦",
-    "7":"٧",
-    "8":"٨",
-    "9":"٩"
-  };
-
-  return teks.replace(/[0-9]/g, angka => angkaArabHindi[angka]);
-}
-
-function konversiTandaBaca(teks){
-  return teks
-    .replace(/,/g, "،")
-    .replace(/;/g, "؛")
-    .replace(/\?/g, "؟");
-}
- 
-function transliterasi(teks){
-
-  teks = konversiAngkaArabHindi(teks);
-  teks = konversiTandaBaca(teks);
-
-  teks = teks
-  .split("\n")
-  .map(baris => baris.replace(/[ \t]{2,}/g, " "))
-  .join("\n");
-
-  const lines = teks.split("\n");
-  let hasilAkhir = [];
- 
-  lines.forEach(line=>{
-    const tokens = line.match(/[\u0600-\u06FF]+|[a-zA-Z0-9٠-٩'-]+|[،؛؟.,?!]/g) || [];
-    let hasil = [];
- 
-    for(let i=0;i<tokens.length;i++){
-      let token = tokens[i];
-
-// Jika sudah berupa Arab/Pegon, tampilkan apa adanya
-if(/[\u0600-\u06FF]/.test(token)){
-  hasil.push(token);
-  continue;
-}
- 
-      
-      if(/[،؛؟.,?!]/.test(token)){
-        hasil.push(token);
-        continue;
-      }
- 
-      let lower = token
-        .toLowerCase()
-        .trim()
-        .replace(/\s+/g,' ')
-        .replace(/[.,?!]/g,'');
- 
-      // 🔥 cek 2 kata
-      if(i < tokens.length-1){
-        let next = tokens[i+1];
-        if(!/[،؛؟.,?!]/.test(next)){
-          let gabung = (token + " " + next)
-            .toLowerCase()
-            .trim()
-            .replace(/\s+/g,' ')
-            .replace(/[،؛؟.,?!]/g,'');
- 
-          if(kamusPegon[gabung]){
-            hasil.push(kamusPegon[gabung]);
-            i++;
-            continue;
-          }
-        }
-      }
- 
-      
-      if(kamusPegon[lower]){
-        hasil.push(kamusPegon[lower]);
-      }else{
-        hasil.push(transliterasiHuruf(token));
-      }
-    }
- 
-    hasilAkhir.push(hasil.join(" "));
-  });
-  return hasilAkhir.join("\n");
-}
-
-input.addEventListener("input", ()=>{
-  const teks = input.value;
-
-  if(!teks.trim()){
-    output.textContent = "";
-    output.classList.remove("status-message");
-    btnCopy.style.display = "none";
-    return;
-  }
-
-  output.classList.remove("status-message");
-
-  output.textContent = transliterasi(teks);
-  btnCopy.style.display = "block";
 });
 
+// Sorotan mengikuti kursor di kotak hasil
+output.addEventListener("pointermove", e=>{
+  const r = output.getBoundingClientRect();
+  output.style.setProperty("--x", e.clientX-r.left+"px");
+  output.style.setProperty("--y", e.clientY-r.top+"px");
+});
 
-btnClear.onclick = ()=>{
-  input.value = "";
-  output.textContent = "";
-  btnCopy.style.display = "none";
-  input.focus();
-};
+// Penghitung kata & huruf
+const hitung = document.createElement("span");
+hitung.className = "hitung";
+document.querySelector(".button-group").prepend(hitung);
+function perbaruiHitung(){
+  const t = input.value.trim();
+  hitung.textContent = (t ? t.split(/\s+/).length : 0) + " kata, " + input.value.length + " huruf";
+}
+input.addEventListener("input", perbaruiHitung);
+perbaruiHitung();
 
-btnPaste.onclick = async ()=>{
-  try{
-    const teks = await navigator.clipboard.readText();
-    input.value = teks;
-    input.focus();
-    input.setSelectionRange(
-      input.value.length,
-      input.value.length
-    );
-  }catch(err){
-    alert("Clipboard tidak dapat diakses.");
-  }
-};
+btnClear.addEventListener("click", ()=>{
+  input.dispatchEvent(new Event("input"));
+  input.classList.add("goyang");
+  setTimeout(()=>input.classList.remove("goyang"), 400);
+});
 
+btnCopy.addEventListener("click", ()=>{
+  if(navigator.clipboard) toast("Teks Pegon disalin");
+});
 
-btnCopy.onclick = async ()=>{
-  const teks = output.textContent;
-
-  if(!teks) return;
-
-  try{
-    await navigator.clipboard.writeText(teks);
-
-    const teksAsli = btnCopy.textContent;
-
-    btnCopy.textContent = "Tersalin ✓";
-
-    setTimeout(()=>{
-      btnCopy.textContent = teksAsli;
-    },1500);
-
-  }catch(e){
-    console.error("Gagal menyalin:", e);
-    alert("Teks tidak dapat disalin. Silakan izinkan akses clipboard pada browser.");
-  }
-};
- 
- const btnTheme = document.getElementById("btnTheme");
-
+// Pergantian tema melingkar dari tombol
+const gantiTema = btnTheme.onclick;
 btnTheme.onclick = ()=>{
-
-  document.body.classList.toggle("light-mode");
-
-  const light = document.body.classList.contains("light-mode");
-
-  btnTheme.textContent = light ? "🌙" : "☀️";
-
-  localStorage.setItem(
-    "temaPegon",
-    light ? "light" : "dark"
-  );
+  if(!document.startViewTransition || tenang) return gantiTema();
+  const r = btnTheme.getBoundingClientRect();
+  const x = r.left+r.width/2, y = r.top+r.height/2;
+  const jari = Math.hypot(Math.max(x, innerWidth-x), Math.max(y, innerHeight-y));
+  document.startViewTransition(gantiTema).ready.then(()=>{
+    document.documentElement.animate(
+      {clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${jari}px at ${x}px ${y}px)`]},
+      {duration:600, easing:"ease-in-out", pseudoElement:"::view-transition-new(root)"});
+  });
 };
-const temaTersimpan = localStorage.getItem("temaPegon");
 
-if(temaTersimpan === "light"){
-  document.body.classList.add("light-mode");
-  btnTheme.textContent = "🌙";
-}
+// Tempel langsung memproses teks
+const tempelLama = btnPaste.onclick;
+btnPaste.onclick = async ()=>{
+  await tempelLama();
+  input.dispatchEvent(new Event("input"));
+};
 
-function tampilkanPesan(pesan){
-  output.textContent = pesan;
-  output.classList.add("status-message");
-}
+// Pesan kamus tidak menimpa hasil yang sedang diketik
+const pesanLama = window.tampilkanPesan;
+window.tampilkanPesan = pesan=>{
+  if(input.value.trim()) input.dispatchEvent(new Event("input"));
+  else pesanLama(pesan);
+};
 
-loadKamus();
+window.alert = toast;
 </script>
- 
-</body>
-</html>
